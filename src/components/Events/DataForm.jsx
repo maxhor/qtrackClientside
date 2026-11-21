@@ -1,8 +1,10 @@
 import { Link, Outlet } from 'react-router-dom';
 import {Query, useMutation, useQuery } from '@tanstack/react-query';
 import Header from '../Header.jsx';
+import Footer from '../Footer.jsx';
 import {getData} from './http.js';
 import InputField from './InputField.jsx';
+import { useEffect } from 'react';
 
 
 export default function DataForm() {
@@ -18,6 +20,15 @@ export default function DataForm() {
    **/
 
 console.log(' ixxxnn app.js');
+
+const color = '#216bf3';
+
+useEffect(() => {
+    document.documentElement.style.setProperty('--page-color', color);
+  }, []);
+
+
+
 if(data){
 console.log(data);
 const renderArray = [];
@@ -44,6 +55,7 @@ for(let i = 0;i<data.txnTablesData[1].colNames.length;i++){
 console.log(renderArray.map((inputField) => <InputField {...inputField} />));
 let j=1;
 
+
 /*const fieldWidth = data.txnTablesData[3].colLength[1] +'remch';
 const htmlAttributes = {
     fieldName: data.txnTablesData[3].colN1ames[1],
@@ -59,10 +71,14 @@ const htmlAttributes = {
     
     <>
    
-    <div className="grid-container">
+    <div className="page">
+      document.documentElement.style.setProperty("--page-color", "red");
       <Header/>
+      <form className = "content-grid">
+      <h2 className ="grid-title">dit gaat over Pietje</h2>
     {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
-
+     </form>
+     <Footer/>
      </div>
      </>
   

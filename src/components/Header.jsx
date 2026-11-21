@@ -2,9 +2,26 @@ export default function Header({ children }) {
   return (
     <>
   
-      <header class = "grid-title">
+      <header class = "header">
        
-          <h1><div>qqqqqqqqqTitle</div></h1>
+     <div class="dropdown">
+  <button class="dropbtn">Dropdown</button>
+  <div class="dropdown-content">
+    <a href="#">Link 1</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+  </div>
+</div>
+
+<div class="dropdown">
+  <button class="dropbtn">Dropdqqown</button>
+  <div class="dropdown-content">
+    <a href="#">Link 1q</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+  </div>
+</div>
+
     
       </header>
     </>
