@@ -3,9 +3,10 @@ import {
   RouterProvider,
   createBrowserRouter,
 } from 'react-router-dom';
-import {QueryClientProvider,QueryClient} from '@tanstack/react-query';
+//import {QueryClientProvider,QueryClient} from '@tanstack/react-query';
 import Events from './components/Events/Events.jsx';
 import DataForm from './components/Events/DataForm.jsx';
+import Tryal1 from './components/Events/Tryal1.jsx';
 import EventDetails from './components/Events/EventDetails.jsx';
 import NewEvent from './components/Events/NewEvent.jsx';
 import EditEvent from './components/Events/EditEvent.jsx';
@@ -13,11 +14,23 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <Navigate to="/events" />,
-  },
+  }
+  
+  ,
+  {
+    path: '/getTxn',
+    element: <DataForm/>    
+  }
+  
   ,
   {
     path: '/getTxnEmpty',
     element: <DataForm/>    
+  }
+  ,
+  {
+    path: '/qq',
+    element: <Tryal1/>    
   }
   ,
   {
@@ -43,11 +56,11 @@ const router = createBrowserRouter([
   },
 ]);
 
-const queryClient = new QueryClient();
+//const queryClient = new QueryClient();
 
 function App() {
   console.log('stop1');
-  return <QueryClientProvider client ={queryClient}><RouterProvider router={router} /></QueryClientProvider>;
+  return <RouterProvider router={router} />;
 }
 
 export default App;

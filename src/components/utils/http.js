@@ -1,16 +1,41 @@
 
 
 export async function getData(){
-    console.log('datafetching');
+ /*   console.log('datafetching');
     const response = await fetch('http://localhost:3000/getTxnEmpty',{
       method:'POST',
+      
       body: JSON.stringify({
-         "txType": "FActuuR",
+            "txType": "FActuuR",
             "buildfrom": "ORDER",
             "number": 25049,
             "bVerkoop": true }),
+        
+       
       headers:{'content-type' : 'application/json'}
     });
+ */
+
+ const response = await fetch('http://localhost:3000/getTxn',{
+      method:'POST',
+      
+      body: JSON.stringify({
+         "txType" : "verkorder",
+         "colNames": [
+               "Relatienr",
+                "Vertnr"
+               
+            ],
+            "values": [10669,
+            1]
+    }),     
+      headers:{'content-type' : 'application/json'}
+    });
+ 
+
+
+
+
 
     if (!response.ok){
         const error = new Error('data niet gevonden');

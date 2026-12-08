@@ -1,0 +1,43 @@
+ .overflow-container{
+  overflow: scroll;
+ }
+ 
+
+
+.result-set{
+ position: absolute;
+  width: 100%;
+  top: 4em;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  overflow: auto;
+  /* Let it grow with its contents, but stop above the footer. */
+  max-height: calc(100% - var(--footer-height));
+  
+  gap: rem;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  background: white; /* opaque so it hides what's underneath */
+  box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+  background-color:  #5886db;
+  color: black;
+  }
+
+
+
+  .result-set tbody tr {
+  cursor: pointer;
+}
+.result-set tbody tr:hover {
+  background-color: rgb(255 255 255 / 20%);
+}
+.result-set tbody tr.selected {
+  background-color: #216bf3;
+  color: white;
+}
+
+
+
+ 

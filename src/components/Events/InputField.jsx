@@ -1,10 +1,14 @@
+import {GlobalUpdateFn } from '../utils/useGlobalState.jsx'
+
+
 export default function InputField(props) 
 {
-const {fieldName,value,size,type,visible,style} = props;
+const {fieldName,name,visible,value,size,style,updateFN} = props;
 
 //const {fieldName} = attributes;
 
-
+const log = (gett) => 
+    console.log (gett);
 
 //<input id={fieldName} value={value} size = {size} visible={visible} type = {type} style = {style}></input>
 
@@ -18,7 +22,7 @@ return(
  </span>
 
 
-<input id={fieldName} defaultValue={value} size = {size} style = {style}></input>
+<input id={fieldName} name = {name} defaultValue={value} size = {size} style = {style} onBlur = {(_input) => {GlobalUpdateFn(_input.target.name,_input.target.value)} }></input>
 
 </div>
 );
