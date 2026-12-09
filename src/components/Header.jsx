@@ -22,6 +22,8 @@ export default function Header({ children }) {
   </div>
 </div>
 
+ <div className="dropdown"><img src="http://localhost:3000/getImg"/></div>
+
       {children}
       </header>
     </>

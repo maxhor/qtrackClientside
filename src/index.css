@@ -45,6 +45,9 @@ body {
   grid-area: header;
   text-align: center;
   background-color: rgba(255,255,255,0.5);
+   align-items: center;
+   display:grid;
+  grid-template-columns: repeat(3, minmax(min(500px, 100%), 1fr));
 }
 .content-grid {
   grid-area: content;
@@ -76,6 +79,12 @@ body {
 }
 
 
+.header img {
+  display: block;   /* removes the inline baseline gap below the image */
+  margin: 0 auto;   /* keeps it horizontally centered in its column */
+  padding-top: 2px;   /* equal space above and below */
+}
+
 .dropbtn {
   background-color: rgba(255,255,255,0);
   color: black;
@@ -87,6 +96,7 @@ body {
 .dropdown {
   position: relative;
   display: inline-block;
+  justify-self: center;   /* shrink to the button's width instead of filling the grid column */
 }
 
 .dropdown-content {
@@ -96,6 +106,10 @@ body {
   min-width: 160px;
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 21;
+  left: 50%;  
+  transform: translateX(-50%);              /* line up with the button's left edge */
+  top: 100%;              /* open directly below the button */
+  text-align: left;
 }
 
 .dropdown-content a {

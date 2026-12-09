@@ -1,4 +1,5 @@
 import {useGlobalState} from '../utils/useGlobalState.jsx'
+import {useDataGlobal} from '../utils/useDataGlobal.jsx'
 import Header from '../Header.jsx';
 import Footer from '../Footer.jsx';
 
@@ -11,7 +12,8 @@ export default function DataForm() {
   
  const data = useGlobalState();
  const [selectedRow, setSelectedRow] = useState(null);
-
+ 
+ 
 
 const color = '#216bf3';
 

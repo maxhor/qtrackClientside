@@ -2,14 +2,15 @@
 import '../CSS/resultset.css';
 import { useEffect } from 'react';
 import TableCell from './TableCell.jsx';
-import { useGlobalState } from '../utils/useGlobalState.jsx'
+import { useGlobalState } from '../utils/useGlobalState.jsx';
+import {useDataGlobal,initDataGlobal} from '../utils/useDataGlobal.jsx'
 
 export default function ResultSet(props) {
 
 
 const data = useGlobalState();
 
-
+const [bShow,setBShow] = useDataGlobal();
 
 
 const color = '#216bf3';
@@ -19,7 +20,7 @@ useEffect(() => {
   }, []);
 
 if (props.selectedRow!==null) return (
-  <div ><img>src={data.txnTablesData[1].tblIconResultSet}</img></div>
+  <div ><img src={data.txnTablesData[1].tblIconResultSet}/></div>
 );
 if(data){
 console.log(data);
