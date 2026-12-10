@@ -1,6 +1,6 @@
 import { useDataGlobal } from "./utils/useDataGlobal";
 
-ttip = <div class = "tooltip" 
+
 
 export default function Header({ children }) {
  console.log(' render header');

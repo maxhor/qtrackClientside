@@ -6,6 +6,7 @@ import Footer from '../Footer.jsx';
 import InputField from './InputField.jsx';
 import { useEffect,useState } from 'react';
 import ResultSet from './ResultSet.jsx';
+import Draggable from './ResultSet.jsx';
 
 
 export default function DataForm() {
@@ -71,10 +72,13 @@ let j=1;
    
     <div className="page">
          <ResultSet className ="result-set" ></ResultSet>
-         
+        
+         <div>hallokallo</div>
+          
       <Header/>
         <form className = "content-grid">
       <h2 className ="grid-title">dit gaat over Pietje</h2>
+      <Draggable></Draggable>
     {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
      </form>
    
