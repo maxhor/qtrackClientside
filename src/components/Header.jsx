@@ -1,4 +1,17 @@
+import { useDataGlobal } from "./utils/useDataGlobal";
+
+ttip = <div class = "tooltip" 
+
 export default function Header({ children }) {
+ console.log(' render header');
+ let image = null;
+  const [selectedRow,setSelectedRow] = useDataGlobal();
+
+  if (selectedRow != undefined) {
+   // image = <div className="dropdown" onClick={()=>setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/></div>
+    image = <div class="tooltip" onClick={() => setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/><span class="tooltiptext">click om tabel weer te zien</span></div>
+  }
+
   return (
     <>
   
@@ -22,9 +35,9 @@ export default function Header({ children }) {
   </div>
 </div>
 
- <div className="dropdown"><img src="http://localhost:3000/getImg"/></div>
+ {image}
 
-      {children}
+  
       </header>
     </>
   );

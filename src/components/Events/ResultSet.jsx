@@ -7,10 +7,14 @@ import {useDataGlobal,initDataGlobal} from '../utils/useDataGlobal.jsx'
 
 export default function ResultSet(props) {
 
+console.log('rendering resultset');
+
 
 const data = useGlobalState();
 
-const [bShow,setBShow] = useDataGlobal();
+
+const [selectedRow,setSelectedRow] = useDataGlobal();
+console.log(selectedRow);
 
 
 const color = '#216bf3';
@@ -19,9 +23,10 @@ useEffect(() => {
     document.documentElement.style.setProperty('--page-color', color);
   }, []);
 
-if (props.selectedRow!==null) return (
-  <div ><img src={data.txnTablesData[1].tblIconResultSet}/></div>
+if (selectedRow !=undefined) return (
+  <></>
 );
+
 if(data){
 console.log(data);
 const renderArray = [];
@@ -85,7 +90,7 @@ for(let i = 0;i<data.txnTablesData[0].valuesResultSet.length;i++){
    renderArray.push(rowItems);
    rowItems=[];
 
-   console.log (tableHeader.map((title)=>{title}))
+   
 }
 
 /*
@@ -120,8 +125,9 @@ for(let i = 0;i<data.txnTablesData[0].valuesResultSet.length;i++){
     {renderArray.map((tbRow, rowIndex) => (
   <tr
     key={rowIndex}
-    onClick={() => props.setSelectedRow(rowIndex)}
-    className={rowIndex === props.selectedRow ? 'selected' : undefined}
+    //onClick={() => props.setSelectedRow(rowIndex)}
+    onClick = { () => setSelectedRow(rowIndex) }
+    
   >
     {tbRow.map((rowItem, cellIndex) => (
       <TableCell key={cellIndex} {...rowItem} />

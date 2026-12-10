@@ -62,10 +62,7 @@ let j=1;
 
 
 /*
-   <form className = "content-grid">
-      <h2 className ="grid-title">dit gaat over Pietje</h2>
-    {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
-     </form>
+    <ResultSet className ="result-set" selectedRow = {selectedRow} setSelectedRow = {setSelectedRow}></ResultSet>
 */
 
   return (
@@ -73,7 +70,8 @@ let j=1;
     <>
    
     <div className="page">
-         <ResultSet className ="result-set" selectedRow = {selectedRow} setSelectedRow = {setSelectedRow}></ResultSet>
+         <ResultSet className ="result-set" ></ResultSet>
+         
       <Header/>
         <form className = "content-grid">
       <h2 className ="grid-title">dit gaat over Pietje</h2>
