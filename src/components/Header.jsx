@@ -9,7 +9,7 @@ export default function Header({ children }) {
 
   if (selectedRow != undefined) {
    // image = <div className="dropdown" onClick={()=>setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/></div>
-    image = <div class="tooltip" onClick={() => setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/><span class="tooltiptext">click om tabel weer te zien</span></div>
+    image = <div className="tooltip" onClick={() => setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/><span className="tooltiptext">click om tabel weer te zien</span></div>
   }
 
   return (

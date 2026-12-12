@@ -10,7 +10,7 @@ import ReactGridLayout, { useContainerWidth } from "react-grid-layout";
 
 export default function Draggable(props) {
 
-
+ console.log(' draggable');
   
   const { width, containerRef, mounted } = useContainerWidth();
 
@@ -21,18 +21,21 @@ export default function Draggable(props) {
   ];
 
   return (
+    <>
+    <div >dit is de draggable</div>
     <div ref={containerRef}>
       {mounted && (
         <ReactGridLayout
           layout={layout}
           width={width}
-          gridConfig={{ cols: 12, rowHeight: 30 }}
+          gridConfig={{ cols: 3, rowHeight: 30 }}
         >
-          <div key="a">a</div>
-          <div key="b">b</div>
-          <div key="c">c</div>
+          <div className = "drag" key="azz">axx</div>
+          <div className = "dragg" key="b">b</div>
+          <div div className = "draggg" key="c">c</div>
         </ReactGridLayout>
       )}
     </div>
+    </>
   );
 }
