@@ -9,9 +9,10 @@ import ResultSet from './ResultSet.jsx';
 import Draggable from './Draggable.jsx';
 
 
-export default function DataForm() {
+export default function DataForm(prop) {
   
- const data = useGlobalState();
+  const tbIndex = prop.index;
+  const data = useGlobalState();
  const [selectedRow, setSelectedRow] = useState(null);
  
  
@@ -32,14 +33,14 @@ let fieldName = '';
 let bAutoFocus;
 let focussed = false;
 
-for(let i = 0;i<data.txnTablesData[1].colNames.length;i++){
+for(let i = 0;i<data.txnTablesData[tbIndex].colNames.length;i++){
 
-   if(data.txnTablesData[1].colLength[i]>=0) _size = data.txnTablesData[1].colLength[i];
-   else if (data.txnTablesData[1].colTypes[i]=='number') _size=4;
+   if(data.txnTablesData[tbIndex].colLength[i]>=0) _size = data.txnTablesData[tbIndex].colLength[i];
+   else if (data.txnTablesData[tbIndex].colTypes[i]=='number') _size=4;
    else _size = null;
    bAutoFocus = false;
-   fieldName = data.txnTablesData[1].colNames[i];
-   if (!(focussed || data.txnTablesData[1].primKeyNames.includes(fieldName.toUpperCase)) && _size>0){
+   fieldName = data.txnTablesData[tbIndex].colNames[i];
+   if (!(focussed || data.txnTablesData[tbIndex].primKeyNames.includes(fieldName.toUpperCase)) && _size>0){
     focussed = true;
     bAutoFocus = true;
    }
@@ -47,13 +48,13 @@ for(let i = 0;i<data.txnTablesData[1].colNames.length;i++){
    renderArray.push({
     fieldName: fieldName,
     autoFocus: bAutoFocus,
-    name: data.txnTablesData[1].tbName+'_' + data.txnTablesData[1].colNames[i],
-    value: data.txnTablesData[1].values[0] ? data.txnTablesData[1].values[0][i] : null,
+    name: data.txnTablesData[tbIndex].tbName+'_' + data.txnTablesData[tbIndex].colNames[i],
+    value: data.txnTablesData[tbIndex].values[0] ? data.txnTablesData[tbIndex].values[0][i] : null,
     //size: data.txnTablesData[1].colLength[i] ? data.txnTablesData[1].colLength[i] : data.txnTablesData[1].colTypes[i]=='number' ? 8,
     size: _size,
-    visible: data.txnTablesData[1].colIsVisible[i],
-    type: data.txnTablesData[1].colTypes[i],
-    style: data.txnTablesData[1].colTypes[i]=='number' ? {textAlign: "right"}: {textAlign: "left"},
+    visible: data.txnTablesData[tbIndex].colIsVisible[i],
+    type: data.txnTablesData[tbIndex].colTypes[i],
+    style: data.txnTablesData[tbIndex].colTypes[i]=='number' ? {textAlign: "right"}: {textAlign: "left"},
   }
   );
 }
@@ -71,7 +72,7 @@ let j=1;
     <>
    
     <div className="page">
-         <ResultSet className ="result-set" ></ResultSet>
+         <ResultSet className ="result-set" index = {tbIndex} ></ResultSet>
         
          <div>hallokallo</div>
           

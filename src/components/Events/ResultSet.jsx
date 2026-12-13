@@ -5,8 +5,8 @@ import TableCell from './TableCell.jsx';
 import { useGlobalState } from '../utils/useGlobalState.jsx';
 import {useDataGlobal,initDataGlobal} from '../utils/useDataGlobal.jsx'
 
-export default function ResultSet(props) {
-
+export default function ResultSet(prop) {
+const tbIndex = prop.index
 console.log('rendering resultset');
 
 
@@ -42,15 +42,15 @@ let _size = 0;
 let header='';
 let rowToRender;
 
-for(let j=0;j<data.txnTablesData[0].colNamesResultSet.length;j++){
-  header = data.txnTablesData[0].colNamesResultSet[j];
+for(let j=0;j<data.txnTablesData[tbIndex].colNamesResultSet.length;j++){
+  header = data.txnTablesData[tbIndex].colNamesResultSet[j];
   if (header.toUpperCase() !='ROWID'){
   
-  indResultSet = data.txnTablesData[0].colNames.indexOf(header)
+  indResultSet = data.txnTablesData[tbIndex].colNames.indexOf(header)
   tableHeader.push(header);
-  if(data.txnTablesData[0].colWidthsResultSet[j] != null) width.push(data.txnTablesData[0].colWidthsResultSet[j]);
-  else if (data.txnTablesData[0].colTypes[indResultSet]=='number') width.push(4);
-  else if (data.txnTablesData[0].colTypes[indResultSet]=='date') width.push(12);
+  if(data.txnTablesData[tbIndex].colWidthsResultSet[j] != null) width.push(data.txnTablesData[0].colWidthsResultSet[j]);
+  else if (data.txnTablesData[tbIndex].colTypes[indResultSet]=='number') width.push(4);
+  else if (data.txnTablesData[tbIndex].colTypes[indResultSet]=='date') width.push(12);
   else width.push(null);}
 
 }
@@ -68,18 +68,18 @@ for(let i=0;i<tableHeader.length;i++){
   else width[i] = "calc((100% - " + tWidth +")/ " + widthIsNulCount +")"  ;
 }
 
-for(let i = 0;i<data.txnTablesData[0].valuesResultSet.length;i++){
+for(let i = 0;i<data.txnTablesData[tbIndex].valuesResultSet.length;i++){
    for(let j=0;j<tableHeader.length;j++){
    
-    indColNames = data.txnTablesData[0].colNames.indexOf(tableHeader[j]);
-    indResultSet = data.txnTablesData[0].colNamesResultSet.indexOf(tableHeader[j]);
-    if(data.txnTablesData[0].colAlignsResultSet[indResultSet] != null) align ={textAlign: data.txnTablesData[0].colAlignsResultSet[indResultSet]}
-    else if (data.txnTablesData[0].colTypes[indColNames ]=='number') align = {textAlign: "right"}
+    indColNames = data.txnTablesData[tbIndex].colNames.indexOf(tableHeader[j]);
+    indResultSet = data.txnTablesData[tbIndex].colNamesResultSet.indexOf(tableHeader[j]);
+    if(data.txnTablesData[tbIndex].colAlignsResultSet[indResultSet] != null) align ={textAlign: data.txnTablesData[tbIndex].colAlignsResultSet[indResultSet]}
+    else if (data.txnTablesData[tbIndex].colTypes[indColNames ]=='number') align = {textAlign: "right"}
     else align =  {textAlign: "left"}
     rowItems.push({
     
     //key: data.txnTablesData[0].tbName,
-    value: data.txnTablesData[0].values[0] ? data.txnTablesData[0].valuesResultSet[i][indResultSet ] : null,
+    value: data.txnTablesData[tbIndex].values[0] ? data.txnTablesData[tbIndex].valuesResultSet[i][indResultSet ] : null,
     style: align
   }
 )
