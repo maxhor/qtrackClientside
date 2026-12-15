@@ -1,4 +1,4 @@
-import {GlobalUpdateFn } from '../utils/useGlobalState.jsx'
+import {GlobalUpdateFn } from '../utils/useGlobal_DB_Data.jsx'
 
 
 export default function InputField(props) 

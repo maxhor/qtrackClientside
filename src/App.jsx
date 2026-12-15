@@ -7,7 +7,6 @@ import {
 import Events from './components/Events/Events.jsx';
 import DataForm from './components/Events/DataForm.jsx';
 import DataContainer from './components/Events/DataContainer.jsx';
-import Tryal1 from './components/Events/Tryal1.jsx';
 import EventDetails from './components/Events/EventDetails.jsx';
 import NewEvent from './components/Events/NewEvent.jsx';
 import EditEvent from './components/Events/EditEvent.jsx';
@@ -27,11 +26,6 @@ const router = createBrowserRouter([
   {
     path: '/getTxnEmpty',
     element: <DataContainer/>    
-  }
-  ,
-  {
-    path: '/qq',
-    element: <Tryal1/>    
   }
   ,
   {

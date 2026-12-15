@@ -2,18 +2,18 @@
 import '../CSS/resultset.css';
 import { useEffect } from 'react';
 import TableCell from './TableCell.jsx';
-import { useGlobalState } from '../utils/useGlobalState.jsx';
-import {useDataGlobal,initDataGlobal} from '../utils/useDataGlobal.jsx'
+import { useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx';
+import {useGlobalState} from '../utils/useGlobalState.jsx'
 
 export default function ResultSet(prop) {
 const tbIndex = prop.index
 console.log('rendering resultset');
 
 
-const data = useGlobalState();
+const data = useGlobal_DB_Data();
 
 
-const [selectedRow,setSelectedRow] = useDataGlobal();
+const [selectedRow,setSelectedRow] = useGlobalState();
 console.log(selectedRow);
 
 

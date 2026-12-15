@@ -1,7 +1,6 @@
+import {useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx'
 import {useGlobalState} from '../utils/useGlobalState.jsx'
-import {useDataGlobal} from '../utils/useDataGlobal.jsx'
-import Header from '../Header.jsx';
-import Footer from '../Footer.jsx';
+
 
 import InputField from './InputField.jsx';
 import { useEffect,useState } from 'react';
@@ -12,7 +11,7 @@ import Draggable from './Draggable.jsx';
 export default function DataForm(prop) {
   
   const tbIndex = prop.index;
-  const data = useGlobalState();
+  const data = useGlobal_DB_Data();
  const [selectedRow, setSelectedRow] = useState(null);
  
  
@@ -71,19 +70,19 @@ let j=1;
     
     <>
    
-    <div className="page">
+ <div className="page">   
          <ResultSet className ="result-set" index = {tbIndex} ></ResultSet>
         
-         <div>hallokallo</div>
+        
           
-      <Header/>
+   
         <form className = "content-grid">
       <h2 className ="grid-title">dit gaat over Pietje</h2>
       <Draggable >draggable</Draggable>
     {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
      </form>
    
-     <Footer/>
+  
     </div>
      </>
   

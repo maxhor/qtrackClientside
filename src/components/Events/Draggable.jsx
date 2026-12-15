@@ -2,8 +2,8 @@
 
 import { useEffect } from 'react';
 import TableCell from './TableCell.jsx';
-import { useGlobalState } from '../utils/useGlobalState.jsx';
-import {useDataGlobal,initDataGlobal} from '../utils/useDataGlobal.jsx'
+import { useGlobal_DB_Data } from '../utils/useGlobal_DB_Data.jsx';
+import {useGlobalState} from '../utils/useGlobalState.jsx'
 import ReactGridLayout, { useContainerWidth } from "react-grid-layout";
 
 
