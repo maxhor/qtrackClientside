@@ -13,9 +13,10 @@ console.log('rendering resultset');
 const data = useGlobal_DB_Data();
 
 
-const [selectedRow,setSelectedRow] = useGlobalState();
-console.log(selectedRow);
+const [selectedRow,setSelectedRow] = useGlobalState('resultset');
 
+const handleClick = (item) => {setSelectedRow(item.currentTarget.rowIndex);
+                              console.log(selectedRow)};
 
 const color = '#216bf3';
 
@@ -92,7 +93,7 @@ for(let i = 0;i<data.txnTablesData[tbIndex].valuesResultSet.length;i++){
 
    
 }
-
+const bb=0;
 /*
 <tr key={tbRow.id ?? rowIndex}>
           {tbRow.map((td, cellIndex) => (
@@ -125,8 +126,8 @@ for(let i = 0;i<data.txnTablesData[tbIndex].valuesResultSet.length;i++){
     {renderArray.map((tbRow, rowIndex) => (
   <tr
     key={rowIndex}
-    //onClick={() => props.setSelectedRow(rowIndex)}
-    onClick = { () => setSelectedRow(rowIndex) }
+   onClick = { (item) => handleClick(item) }
+   // onClick = { () => setSelectedRow(rowIndex) }
     
   >
     {tbRow.map((rowItem, cellIndex) => (
@@ -139,6 +140,7 @@ for(let i = 0;i<data.txnTablesData[tbIndex].valuesResultSet.length;i++){
 </table>
 </div>
 );
-}     
+}   
+const lala = 0; 
 }  
 

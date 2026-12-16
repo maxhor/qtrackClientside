@@ -8,6 +8,7 @@ import {getData} from './http.js';
 const queryClient = new QueryClient();
 
 let dataEdited = {};
+let menu = {};
 
 
 export const initGlobal_DB_Data = () => {
@@ -19,9 +20,22 @@ export const initGlobal_DB_Data = () => {
   dataEdited = data;   
   return data;}
 
+ export const getMenu = () => {
+  
+  const {_menu} = useQuery({
+     queryKey: ['menu'],
+     queryFn: getMenu},
+  queryClient);
+  menu = _menu;   
+  return data;}
+
+  
+
  export const useGlobal_DB_Data = () => {
  return dataEdited;} 
 
+
+ 
 
 
 export const GlobalUpdateFn = (name,value) =>

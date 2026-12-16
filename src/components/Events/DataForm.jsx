@@ -1,19 +1,17 @@
-import {useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx'
-import {useGlobalState} from '../utils/useGlobalState.jsx'
-
-
+import {useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx';
+import {useGlobalState} from '../utils/useGlobalState.jsx';
 import InputField from './InputField.jsx';
 import { useEffect,useState } from 'react';
 import ResultSet from './ResultSet.jsx';
 import Draggable from './Draggable.jsx';
 
 
-export default function DataForm(prop) {
+export default function DataForm() {
   
-  const tbIndex = prop.index;
+  
   const data = useGlobal_DB_Data();
- const [selectedRow, setSelectedRow] = useState(null);
  
+ const [tbIndex,setIndexVisible] = useGlobalState('visibledataform');
  
 
 const color = '#216bf3';
@@ -78,7 +76,7 @@ let j=1;
    
         <form className = "content-grid">
       <h2 className ="grid-title">dit gaat over Pietje</h2>
-      <Draggable >draggable</Draggable>
+    {/*  <Draggable >draggable</Draggable>*/}
     {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
      </form>
    

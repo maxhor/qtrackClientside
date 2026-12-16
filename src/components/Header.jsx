@@ -1,23 +1,32 @@
-import { useGlobalState } from "./utils/useGlobalState";
+import { useGlobalState,initGlobalState } from "./utils/useGlobalState";
 import {useGlobal_DB_Data} from './utils/useGlobal_DB_Data.jsx'
+import tblImg from './utils/images/table.png';
 
 
 export default function Header({ children }) {
 const _visible = [];
+ initGlobalState();
  const data = useGlobal_DB_Data();
  console.log(' render header');
- data.txnTablesData.map((txnTable => visible.push(0)));
+ data.txnTablesData.map((txnTable => _visible.push(0)));
  _visible[0] = 1;
  
- let handleClick = (event) => {
- console.Console.log(event);}
+ 
+
  let image = null;
- const [visible,setVisible] = useGlobalState(_visible);
- const [selectedRow,setSelectedRow] = useGlobalState();
+ //*const [visible,setVisible] = useGlobalState(_visible);
+ const [selectedRow,setSelectedRow] = useGlobalState('resultset');
+ const [indexVisible,setIndexVisible] = useGlobalState('visibledataform',false);
+
+ let handleClick = (event) => {
+ setIndexVisible(event.currentTarget.dataset.key);
+ }
+
+console.log(' in header',selectedRow);
 
   if (selectedRow != undefined) {
    // image = <div className="dropdown" onClick={()=>setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/></div>
-    image = <div className="tooltip" onClick={() => setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/><span className="tooltiptext">click om tabel weer te zien</span></div>
+    image = <div className="tooltip" onClick={() => setSelectedRow(undefined)}><img src={tblImg}/><span className="tooltiptext">click om tabel weer te zien</span></div>
   }
 
   return (
@@ -28,7 +37,7 @@ const _visible = [];
      <div className="dropdown">
   <button className="dropbtn">Dropdown</button>
   <div className="dropdown-content">
-    {data.txnTablesData.map(((txnTable,index) => <a onClick={handleClick} index = {index}>{txnTable.tbName}</a> ))}
+    {data.txnTablesData.map(((txnTable,index) => <a onClick={handleClick} data-key={index} key = {index}>{txnTable.tbName}</a> ))}
     
     </div>
 </div>

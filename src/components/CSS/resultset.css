@@ -7,9 +7,12 @@
 .result-set{
  position: absolute;
   width: 100%;
-  height: 50%;
+  max-height: 20%;
+  overflow: auto;
+   background-color:  #5886db;
+  color: black;
    /* Let it grow with its contents, but stop above the footer. */
-  //*max-height: calc(100% - var(--footer-height));
+  /*max-height: calc(100% - var(--footer-height));
   
   top: 4em;
   left: 0;
@@ -22,9 +25,9 @@
   box-sizing: border-box;
 
   background: white; /* opaque so it hides what's underneath */
-  box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
-  background-color:  #5886db;
-  color: black;
+ 
+  
+ 
   }
 
 
