@@ -68,7 +68,7 @@ let j=1;
     
     <>
    
- <div className="page">   
+ <div >   
          <ResultSet className ="result-set" index = {tbIndex} ></ResultSet>
         
         

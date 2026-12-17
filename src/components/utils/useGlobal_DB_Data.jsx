@@ -3,9 +3,10 @@ import { useState, useEffect } from 'react';
 
 import { Query, useMutation,QueryClient, useQuery } from "@tanstack/react-query";
 
-import {getData} from './http.js';
+import {getData,getMenu} from './http.js';
 
-const queryClient = new QueryClient();
+const queryClient1 = new QueryClient();
+const queryClient2 = new QueryClient();
 
 let dataEdited = {};
 let menu = {};
@@ -14,25 +15,28 @@ let menu = {};
 export const initGlobal_DB_Data = () => {
   
   const {data} = useQuery({
-     queryKey: [' lala'],
+     queryKey: ['lala'],
      queryFn: getData},
-  queryClient);
+  queryClient1);
   dataEdited = data;   
   return data;}
 
- export const getMenu = () => {
+ export const getGlobalMenu = () => {
   
-  const {_menu} = useQuery({
+  const {data} = useQuery({
      queryKey: ['menu'],
      queryFn: getMenu},
-  queryClient);
-  menu = _menu;   
+  queryClient2);
+  menu = data;   
   return data;}
 
   
 
  export const useGlobal_DB_Data = () => {
  return dataEdited;} 
+
+ export const useGlobalMenu = () => {
+ return menu;} 
 
 
  
