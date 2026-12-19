@@ -5,7 +5,7 @@ import tblImg from './utils/images/table.png';
 
 export default function Header({ children }) {
 const _visible = [];
- initGlobalState();
+
  const data = useGlobal_DB_Data();
  console.log(' render header');
  data.txnTablesData.map((txnTable => _visible.push(0)));
@@ -15,18 +15,23 @@ const _visible = [];
 
  let image = null;
  //*const [visible,setVisible] = useGlobalState(_visible);
- const [selectedRow,setSelectedRow] = useGlobalState('resultset');
- const [indexVisible,setIndexVisible] = useGlobalState('visibledataform',false);
+ const [selectedRow,setSelectedRow] = useGlobalState('resultset',true);
+ const [tbIndex,setTbIndex] = useGlobalState('visibledataform');
+ 
 
- let handleClick = (event) => {
- setIndexVisible(event.currentTarget.dataset.key);
+ let handleClick = (item) => {
+ 
+  setTbIndex(item.currentTarget.dataset.key);
+                              console.log('resultset', selectedRow)
+
+
  }
 
 console.log(' in header',selectedRow);
 
-  if (selectedRow != undefined) {
+  if (selectedRow != -1) {
    // image = <div className="dropdown" onClick={()=>setSelectedRow(undefined)}><img src="http://localhost:3000/getImg"/></div>
-    image = <div className="tooltip" onClick={() => setSelectedRow(undefined)}><img src={tblImg}/><span className="tooltiptext">click om tabel weer te zien</span></div>
+    image = <div className="tooltip" onClick={() => setSelectedRow(-1)}><img src={tblImg}/><span className="tooltiptext">click om tabel weer te zien</span></div>
   }
 
   return (

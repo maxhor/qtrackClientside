@@ -7,6 +7,7 @@ import {
 import Events from './components/Events/Events.jsx';
 import DataForm from './components/Events/DataForm.jsx';
 import DataContainer from './components/Events/DataContainer.jsx';
+import {initGlobalState} from './components/utils/useGlobalState.jsx';
 import EventDetails from './components/Events/EventDetails.jsx';
 import NewEvent from './components/Events/NewEvent.jsx';
 import EditEvent from './components/Events/EditEvent.jsx';
@@ -55,6 +56,13 @@ const router = createBrowserRouter([
 
 function App() {
   console.log('stop1');
+  initGlobalState('visibledataform',0);
+   /*const [indexVisible,setIndexVisible] = useGlobalState('visibledataform',true);*/
+   initGlobalState('navbarvisible',true);   
+   initGlobalState('resultset',-1);
+   /*const [resSetVis, setResSetVis] = useGlobalState('resultset',false);*/
+  
+  
   return <RouterProvider router={router} />;
 }
 

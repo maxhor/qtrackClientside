@@ -3,12 +3,19 @@ import {useGlobalState} from '../utils/useGlobalState.jsx';
 
 
 
+
 export default function NavBar() 
 {
 const navBarArray = [];
 const menu = useGlobalMenu();
+
 let hoofdMenunr = undefined;
 let hoofdMenuCount=-1;
+
+const handleUserChoice = (event) => {
+    console.log(event);
+}
+
 for (let menu_item of menu)
 { if (menu_item.HOOFDMENUNR != hoofdMenunr )
    { hoofdMenuCount++; 
@@ -35,23 +42,25 @@ let a = 0;
 return(
 
 
-<nav >
+<nav  className="navbar">
 
    {navBarArray.map((hoofdMenuItem => 
      (
-     <div>
-     <div className="dropdown"  key =  {hoofdMenuItem.Hoofdmenunaam}  title = {hoofdMenuItem.Hoofdmenunaam}>
-        <button className="dropbtn">{hoofdMenuItem.Hoofdmenunaam}</button>
-        <div className="dropdown-content">
+   
+     <div key = {hoofdMenuItem.Hoofdmenunaam} className="dropdown"  title = {hoofdMenuItem.Hoofdmenunaam}>
+        <button className="dropbtn" >{hoofdMenuItem.Hoofdmenunaam}</button>
+     <div className="dropdown-content" >
       {hoofdMenuItem.menuItems.map((menuItem) =>(
         
-      <li className="dropdown-content" title = {menuItem.menuNaam} >{menuItem.menuNaam}</li>)
+      <li key = {menuItem.menuNaam}  className ="dropdown-item" title = {menuItem.menuNaam} 
+       onClick={(event) => {handleUserChoice(menuItem.menuNR);}} >
+     {menuItem.menuNaam}</li>)
 )}
 
      </div>
 
      </div>
-     </div>
+  
       )
 
    )) 

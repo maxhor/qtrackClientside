@@ -6,7 +6,8 @@ import { useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx';
 import {useGlobalState} from '../utils/useGlobalState.jsx'
 
 export default function ResultSet(prop) {
-const tbIndex = prop.index
+const [tbIndex,setIndexVisible] = useGlobalState('visibledataform',true);
+
 console.log('rendering resultset');
 
 
@@ -15,8 +16,9 @@ const data = useGlobal_DB_Data();
 
 const [selectedRow,setSelectedRow] = useGlobalState('resultset');
 
+
 const handleClick = (item) => {setSelectedRow(item.currentTarget.rowIndex);
-                              console.log(selectedRow)};
+                              console.log('resultset', selectedRow)};
 
 const color = '#216bf3';
 
@@ -24,9 +26,6 @@ useEffect(() => {
     document.documentElement.style.setProperty('--page-color', color);
   }, []);
 
-if (selectedRow !=undefined) return (
-  <></>
-);
 
 if(data){
 console.log(data);

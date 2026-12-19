@@ -1,5 +1,7 @@
 import {useGlobal_DB_Data} from '../utils/useGlobal_DB_Data.jsx';
 import {useGlobalState} from '../utils/useGlobalState.jsx';
+import Header from '../Header.jsx';
+import Footer from '../Footer.jsx';
 import InputField from './InputField.jsx';
 import { useEffect,useState } from 'react';
 import ResultSet from './ResultSet.jsx';
@@ -8,11 +10,14 @@ import Draggable from './Draggable.jsx';
 
 export default function DataForm() {
   
-  
-  const data = useGlobal_DB_Data();
+
+const data = useGlobal_DB_Data();
  
  const [tbIndex,setIndexVisible] = useGlobalState('visibledataform');
- 
+ const [resultSetVisible, setResultSetVisible] = useGlobalState('resultset',true);
+ let bShowResultSet = false;
+ if(resultSetVisible==-1) bShowResultSet = true;
+
 
 const color = '#216bf3';
 
@@ -23,7 +28,7 @@ useEffect(() => {
 
 
 if(data){
-console.log(data);
+
 const renderArray = [];
 let _size = 0;
 let fieldName = '';
@@ -68,8 +73,10 @@ let j=1;
     
     <>
    
- <div >   
-         <ResultSet className ="result-set" index = {tbIndex} ></ResultSet>
+ <div className = "data-form" >   
+  
+     <Header/>    
+{bShowResultSet &&<ResultSet className ="result-set" index = {tbIndex} ></ResultSet>}
         
         
           
@@ -79,8 +86,9 @@ let j=1;
     {/*  <Draggable >draggable</Draggable>*/}
     {renderArray.map((inputField) => <InputField key = {inputField.fieldName} {...inputField} />)}
      </form>
+
    
-  
+   <Footer/>
     </div>
      </>
   
